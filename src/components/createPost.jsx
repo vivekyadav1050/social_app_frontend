@@ -3,6 +3,7 @@ import { useState } from "react";
 import api from "../services/api";
 import "../styles/createpost.css";
 
+
 function CreatePost({ fetchPosts }) {
   const [text, setText] = useState("");
   const [image, setImage] = useState(null);
