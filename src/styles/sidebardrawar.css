@@ -1,0 +1,155 @@
+/* ----- Trigger button (hamburger) ----- */
+.drawer-trigger {
+  font-size: 26px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+  color: #1e293b;
+}
+
+.drawer-trigger:hover {
+  background: #f1f5f9;
+}
+
+/* ----- Overlay ----- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ----- Drawer container ----- */
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  max-width: 85vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 1000;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.25s ease;
+  overflow-y: auto;
+}
+
+/* ----- Header with close button ----- */
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1rem 0.5rem;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #64748b;
+  padding: 0 0.5rem;
+  transition: color 0.2s;
+}
+
+.drawer-close:hover {
+  color: #ef4444;
+}
+
+/* ----- Navigation items container ----- */
+.drawer-nav {
+  flex: 1;
+  padding: 0 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ----- Individual drawer items (buttons) ----- */
+.drawer-item {
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.drawer-item:hover {
+  background: #f1f5f9;
+  transform: translateX(4px);
+}
+
+.drawer-item.primary {
+  background: #4f46e5;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.drawer-item.primary:hover {
+  background: #4338ca;
+  transform: none;
+}
+
+.drawer-item.logout {
+  color: #dc2626;
+  margin-top: 0.5rem;
+  border-top: 1px solid #eef2f6;
+  border-radius: 0;
+  padding-top: 1rem;
+}
+
+.drawer-item.logout:hover {
+  background: #fef2f2;
+}
+
+hr {
+  margin: 0.75rem 0;
+  border: none;
+  border-top: 1px solid #eef2f6;
+}
+
+/* ----- Animations ----- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

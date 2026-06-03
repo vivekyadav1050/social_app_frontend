@@ -1,0 +1,284 @@
+/* postcard.css – Modern US Design with Loading & Interactions */
+/* ----- Post Card Container ----- */
+.post-card {
+  background: #ffffff;
+  border-radius: 24px;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  border: 1px solid #eff3f8;
+}
+
+.post-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* ----- Header with avatar ----- */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.75rem;
+}
+
+.post-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
+}
+
+.post-username {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+  margin: 0;
+}
+
+/* ----- Post Text ----- */
+.post-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1e293b;
+  margin: 0.5rem 0 0.75rem;
+  word-break: break-word;
+}
+
+/* ----- Image ----- */
+.post-image-wrapper {
+  margin: 0.75rem 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.post-image:hover {
+  transform: scale(1.01);
+}
+
+/* ----- Stats (likes/comments) ----- */
+.post-stats {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem 0 0.25rem;
+  border-top: 1px solid #eff3f8;
+  margin-top: 0.5rem;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ----- Action Buttons ----- */
+.post-actions {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.like-btn {
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #4f46e5;
+  cursor: pointer;
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.like-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  transform: scale(1.02);
+}
+
+.like-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Small spinner for buttons */
+.spinner-small {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(79, 70, 229, 0.2);
+  border-radius: 50%;
+  border-top-color: #4f46e5;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ----- Error message inside card ----- */
+.post-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-left: 3px solid #ef4444;
+}
+
+/* ----- Comment Section ----- */
+.comment-section {
+  margin-top: 1rem;
+}
+
+.comment-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 50px;
+  border: 1px solid #e2e8f0;
+  background: #fafcff;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+
+.comment-input:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+.comment-submit {
+  background: #4f46e5;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0 1.2rem;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.comment-submit:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.comment-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ----- Comments List ----- */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comment {
+  background: #f8fafc;
+  padding: 0.7rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #eef2f6;
+  transition: background 0.2s;
+}
+
+.comment:hover {
+  background: #f1f5f9;
+}
+
+.comment-meta {
+  margin-bottom: 0.25rem;
+}
+
+.comment-username {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.comment-text {
+  font-size: 0.85rem;
+  color: #334155;
+  margin: 0;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.no-comments {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+  padding: 0.75rem;
+  font-style: italic;
+}
+
+/* ----- Responsive (mobile) ----- */
+@media (max-width: 560px) {
+  .post-card {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .post-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .post-username {
+    font-size: 0.9rem;
+  }
+
+  .post-text {
+    font-size: 0.9rem;
+  }
+
+  .comment-input-wrapper {
+    gap: 0.4rem;
+  }
+
+  .comment-submit {
+    padding: 0 1rem;
+    font-size: 0.8rem;
+  }
+}
