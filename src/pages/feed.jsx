@@ -3,9 +3,9 @@ import api from "../services/api";
 
 import "../styles/feed.css";
 
-import CreatePost from "../components/CreatePost";
-import PostCard from "../components/PostCard";
-import SidebarDrawer from "../components/SidebarDrawer";
+import CreatePost from "../components/createPost";
+import PostCard from "../components/postCard";
+import SidebarDrawer from "../components/sidebarDrawer";
 
 function Feed() {
   const [posts, setPosts] = useState([]);
